@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Search, SlidersHorizontal } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { VEHICLES, type Vehicle, type VehicleCategory } from './data/vehicles';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -18,6 +18,12 @@ const CATEGORIES: VehicleCategory[] = [
 ];
 
 type SortOption = 'featured' | 'price-desc' | 'price-asc' | 'power-desc';
+
+const pluralRules = new Intl.PluralRules('pt-BR');
+function formatCount(count: number): string {
+  const form = pluralRules.select(count);
+  return form === 'one' ? `${count} exemplar disponível` : `${count} exemplares disponíveis`;
+}
 
 export function App() {
   const [category, setCategory] = useState<VehicleCategory>('Todos');
@@ -51,11 +57,11 @@ export function App() {
   const handleScheduleFromModal = (vehicle: Vehicle) => {
     setSelectedVehicle(null);
     setBookingVehicle(vehicle);
-    setTimeout(() => scrollToSection('agendamento'), 120);
+    requestAnimationFrame(() => scrollToSection('agendamento'));
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-[#F5F5F7]">
+    <div className="min-h-screen bg-[#050507] text-[#F5F5F7]">
       <Navbar onOpenBooking={() => scrollToSection('agendamento')} />
 
       <main>
@@ -64,69 +70,78 @@ export function App() {
           onBook={() => scrollToSection('agendamento')}
         />
 
-        {/* Curated Inventory Section */}
-        <section id="acervo" className="py-20 sm:py-28">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        {/* Showroom Catalog */}
+        <section id="acervo" className="py-24 sm:py-36">
+          <div className="mx-auto max-w-7xl px-6 sm:px-10">
+            {/* Header Row */}
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/[0.08]">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#E11D48]">
-                  Showroom Digital
-                </span>
-                <h2 className="font-display text-3xl sm:text-5xl font-bold text-white mt-2">
-                  Acervo em Destaque
+                <p className="type-eyebrow text-[#8E8E93] flex items-center gap-3 mb-3">
+                  <span aria-hidden="true" className="w-6 h-[1px] bg-[#C8102E]" />
+                  Acervo Atual
+                </p>
+                <h2 className="type-heading text-3xl sm:text-[44px] font-semibold text-[#F5F5F7]">
+                  Coleção selecionada
                 </h2>
               </div>
 
-              {/* Search & Sort Controls */}
-              <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
                 <div className="relative flex-1 sm:w-72">
-                  <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-[#71717A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Buscar marca, modelo ou motor..."
-                    className="w-full rounded-full bg-[#111114] border border-white/10 pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#E11D48] transition-colors"
+                    className="w-full rounded-full bg-[#0C0C0F] border border-white/[0.1] pl-10 pr-4 py-2.5 text-[13px] text-[#F5F5F7] placeholder:text-[#52525B] focus:outline-none focus:border-white/30 transition-colors duration-150"
                   />
                 </div>
 
-                <div className="relative">
-                  <SlidersHorizontal className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <select
-                    aria-label="Ordenar veículos"
-                    value={sortBy}
-                    onChange={(e) => setSortBy(e.target.value as SortOption)}
-                    className="w-full sm:w-auto appearance-none rounded-full bg-[#111114] border border-white/10 pl-10 pr-8 py-2.5 text-sm text-zinc-200 focus:outline-none focus:border-[#E11D48] transition-colors cursor-pointer"
-                  >
-                    <option value="featured">Destaques</option>
-                    <option value="power-desc">Maior Potência (CV)</option>
-                    <option value="price-desc">Maior Valor</option>
-                    <option value="price-asc">Menor Valor</option>
-                  </select>
-                </div>
+                <select
+                  aria-label="Ordenar veículos"
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as SortOption)}
+                  className="rounded-full bg-[#0C0C0F] border border-white/[0.1] px-4 py-2.5 text-[13px] text-[#D4D4D8] focus:outline-none focus:border-white/30 transition-colors duration-150 cursor-pointer"
+                >
+                  <option value="featured" className="bg-[#0C0C0F]">Ordenar: Destaques</option>
+                  <option value="power-desc" className="bg-[#0C0C0F]">Maior potência</option>
+                  <option value="price-desc" className="bg-[#0C0C0F]">Maior valor</option>
+                  <option value="price-asc" className="bg-[#0C0C0F]">Menor valor</option>
+                </select>
               </div>
             </div>
 
-            {/* Category Pills */}
-            <div className="flex flex-wrap gap-2.5 mb-10">
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setCategory(cat)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                    category === cat
-                      ? 'bg-[#E11D48] text-white shadow-[0_0_20px_rgba(225,29,72,0.35)]'
-                      : 'bg-[#111114] text-zinc-400 border border-white/10 hover:text-white hover:border-white/25'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+            {/* Filter Bar + Tabular Count */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-7">
+              <div className="flex flex-wrap gap-2" role="tablist" aria-label="Categorias de veículos">
+                {CATEGORIES.map((cat) => {
+                  const active = category === cat;
+                  return (
+                    <button
+                      key={cat}
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setCategory(cat)}
+                      className={`pressable px-4 py-2 rounded-full text-[12px] font-medium cursor-pointer ${
+                        active
+                          ? 'bg-[#F5F5F7] text-[#050507]'
+                          : 'bg-transparent text-[#8E8E93] border border-white/[0.08] hover:text-[#F5F5F7] hover:border-white/[0.2]'
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <span className="tabular text-xs text-[#71717A]">
+                {formatCount(filteredVehicles.length)}
+              </span>
             </div>
 
-            {/* Grid */}
+            {/* Catalog Grid */}
             {filteredVehicles.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {filteredVehicles.map((vehicle) => (
                   <VehicleCard
                     key={vehicle.id}
@@ -136,19 +151,19 @@ export function App() {
                 ))}
               </div>
             ) : (
-              <div className="rounded-3xl bg-[#111114] border border-white/10 p-14 text-center">
-                <p className="font-display text-xl font-semibold text-white">
-                  Nenhum veículo encontrado para essa busca.
+              <div className="rounded-2xl bg-[#0C0C0F] border border-white/[0.08] py-16 px-6 text-center">
+                <p className="type-heading text-xl font-medium text-[#F5F5F7]">
+                  Nenhum exemplar encontrado para essa busca.
                 </p>
-                <p className="text-sm text-zinc-400 mt-2">
-                  Tente limpar os filtros ou fale com nosso concierge para busca personalizada.
+                <p className="text-sm text-[#8E8E93] mt-2">
+                  Limpe os filtros ou solicite uma busca personalizada ao nosso concierge.
                 </p>
                 <button
                   onClick={() => {
                     setCategory('Todos');
                     setSearch('');
                   }}
-                  className="mt-5 rounded-full bg-white text-[#09090B] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-[#E11D48] hover:text-white transition-colors cursor-pointer"
+                  className="pressable mt-6 rounded-full bg-[#F5F5F7] text-[#050507] px-5 py-2.5 text-xs font-medium cursor-pointer"
                 >
                   Limpar filtros
                 </button>

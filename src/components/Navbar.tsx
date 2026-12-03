@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, Gauge } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 
 interface NavbarProps {
   onOpenBooking: () => void;
@@ -7,9 +7,9 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: 'Acervo', href: '#acervo' },
-  { label: 'Experiência', href: '#experiencia' },
-  { label: 'Serviços', href: '#servicos' },
-  { label: 'Test Drive', href: '#agendamento' },
+  { label: 'Manifesto', href: '#manifesto' },
+  { label: 'Concierge', href: '#servicos' },
+  { label: 'Contato', href: '#agendamento' },
 ];
 
 export function Navbar({ onOpenBooking }: NavbarProps) {
@@ -17,85 +17,92 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#09090B]/85 backdrop-blur-xl border-b border-white/10 py-3.5'
-          : 'bg-gradient-to-b from-[#09090B]/90 to-transparent py-5'
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,padding] duration-200 ease-out ${
+        scrolled ? 'glass-chrome py-3.5' : 'bg-transparent border-b border-transparent py-6'
       }`}
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 flex items-center justify-between">
-        <a href="#" className="flex items-center gap-3 group">
-          <div className="w-9 h-9 rounded-lg bg-[#E11D48] flex items-center justify-center shadow-[0_0_24px_rgba(225,29,72,0.45)] group-hover:scale-105 transition-transform">
-            <Gauge className="w-5 h-5 text-white" />
-          </div>
+      <div className="mx-auto max-w-7xl px-6 sm:px-10 flex items-center justify-between">
+        {/* Wordmark */}
+        <a href="#" className="flex items-center gap-3.5 group">
+          <span
+            aria-hidden="true"
+            className="w-[3px] h-6 bg-[#C8102E] rounded-full shrink-0"
+          />
           <div className="flex flex-col leading-none">
-            <span className="font-display text-lg font-bold tracking-[0.22em] text-white">
+            <span className="text-[15px] font-semibold tracking-[0.28em] text-[#F5F5F7]">
               VELOCE
             </span>
-            <span className="text-[10px] tracking-[0.34em] text-zinc-400 uppercase mt-0.5">
-              Motors • Jardins
+            <span className="text-[10px] tracking-[0.26em] text-[#8E8E93] uppercase mt-1">
+              Jardins • São Paulo
             </span>
           </div>
         </a>
 
-        <nav className="hidden md:flex items-center gap-8">
+        {/* Desktop Nav */}
+        <nav aria-label="Navegação principal" className="hidden md:flex items-center gap-9">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-zinc-300 hover:text-white transition-colors relative after:absolute after:-bottom-1 after:left-0 after:h-[1.5px] after:w-0 after:bg-[#E11D48] hover:after:w-full after:transition-all"
+              className="text-[13px] font-normal text-[#A1A1AA] hover:text-[#F5F5F7] transition-colors duration-150"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        {/* Primary Action */}
+        <div className="hidden md:flex items-center">
           <button
             onClick={onOpenBooking}
-            className="inline-flex items-center gap-2 rounded-full bg-white text-[#09090B] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider hover:bg-[#E11D48] hover:text-white transition-all cursor-pointer"
+            className="pressable inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F7] hover:bg-white text-[#050507] px-4.5 py-2 text-[12px] font-medium tracking-tight cursor-pointer"
           >
-            Agendar Visita
-            <ArrowUpRight className="w-4 h-4" />
+            Agendar visita
+            <ArrowUpRight className="w-3.5 h-3.5 stroke-[2]" />
           </button>
         </div>
 
+        {/* Mobile Menu Toggle */}
         <button
-          aria-label="Abrir menu"
+          aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
+          aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="md:hidden p-2 rounded-lg text-zinc-200 hover:bg-white/10 transition-colors cursor-pointer"
+          className="pressable md:hidden p-2 -mr-2 rounded-lg text-[#F5F5F7] hover:bg-white/[0.06] cursor-pointer"
         >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
+      {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden bg-[#0D0D10]/98 backdrop-blur-xl border-b border-white/10 px-6 pt-4 pb-6 space-y-4">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="block text-base font-medium text-zinc-200 hover:text-white py-1"
-            >
-              {link.label}
-            </a>
-          ))}
+        <div className="md:hidden glass-chrome border-t border-white/[0.08] px-6 pt-5 pb-7 space-y-5 mt-3">
+          <nav className="flex flex-col gap-3.5">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className="text-base font-medium text-[#D4D4D8] hover:text-white transition-colors duration-150"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
           <button
             onClick={() => {
               setMobileOpen(false);
               onOpenBooking();
             }}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#E11D48] text-white px-5 py-3 text-sm font-semibold uppercase tracking-wider"
+            className="pressable w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#F5F5F7] text-[#050507] px-5 py-3 text-sm font-medium cursor-pointer"
           >
-            Agendar Visita VIP
+            Agendar visita privada
             <ArrowUpRight className="w-4 h-4" />
           </button>
         </div>

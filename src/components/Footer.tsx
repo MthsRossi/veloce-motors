@@ -1,40 +1,36 @@
-import { Gauge } from 'lucide-react';
-
 export function Footer() {
   return (
-    <footer className="bg-[#070709] border-t border-white/10 py-14">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-        <div className="space-y-3">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#E11D48] flex items-center justify-center">
-              <Gauge className="w-4 h-4 text-white" />
-            </div>
-            <span className="font-display text-base font-bold tracking-[0.22em] text-white">
+    <footer className="bg-[#050507] border-t border-white/[0.08] py-14">
+      <div className="mx-auto max-w-7xl px-6 sm:px-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div className="flex items-center gap-3.5">
+          <span aria-hidden="true" className="w-[3px] h-5 bg-[#C8102E] rounded-full shrink-0" />
+          <div>
+            <span className="text-sm font-semibold tracking-[0.28em] text-[#F5F5F7] block">
               VELOCE MOTORS
             </span>
+            <span className="text-xs text-[#71717A] mt-0.5 block">
+              Curadoria automotiva privada • São Paulo
+            </span>
           </div>
-          <p className="text-xs text-zinc-500 max-w-sm leading-relaxed">
-            Boutique de superesportivos, blindados e veículos de coleção em São Paulo. Transparência técnica e curadoria de nível internacional.
-          </p>
         </div>
 
-        <div className="flex flex-wrap gap-6 text-xs text-zinc-400">
-          <a href="#acervo" className="hover:text-white transition-colors">
+        <nav aria-label="Links do rodapé" className="flex flex-wrap gap-7 text-xs text-[#8E8E93]">
+          <a href="#acervo" className="hover:text-[#F5F5F7] transition-colors duration-150">
             Acervo
           </a>
-          <a href="#experiencia" className="hover:text-white transition-colors">
-            Experiência
+          <a href="#manifesto" className="hover:text-[#F5F5F7] transition-colors duration-150">
+            Manifesto
           </a>
-          <a href="#servicos" className="hover:text-white transition-colors">
-            Serviços
+          <a href="#servicos" className="hover:text-[#F5F5F7] transition-colors duration-150">
+            Concierge
           </a>
-          <a href="#agendamento" className="hover:text-white transition-colors">
-            Agendamento
+          <a href="#agendamento" className="hover:text-[#F5F5F7] transition-colors duration-150">
+            Contato
           </a>
-        </div>
+        </nav>
 
-        <p className="text-xs text-zinc-600">
-          © {new Date().getFullYear()} Veloce Motors. Todos os direitos reservados.
+        <p className="text-xs text-[#52525B] tabular">
+          © {new Date().getFullYear()} Veloce Motors.
         </p>
       </div>
     </footer>

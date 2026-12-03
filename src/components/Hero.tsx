@@ -1,103 +1,79 @@
-import { ArrowRight, ShieldCheck, Sparkles, Timer, Zap } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 interface HeroProps {
   onExplore: () => void;
   onBook: () => void;
 }
 
+const TELEMETRY = [
+  { value: '1.034', unit: 'CV', label: 'Potência máxima disponível' },
+  { value: '2,2', unit: 's', label: 'Aceleração 0–100 km/h' },
+  { value: '180', unit: 'pts', label: 'Perícia técnica certificada' },
+  { value: 'BR', unit: '100%', label: 'Entrega fechada nacional' },
+];
+
 export function Hero({ onExplore, onBook }: HeroProps) {
   return (
-    <section className="relative min-h-[94vh] flex items-end pt-28 pb-16 sm:pb-20 overflow-hidden">
-      {/* Background image */}
-      <div className="absolute inset-0">
+    <section className="relative min-h-[100svh] flex flex-col justify-end pt-32 pb-12 sm:pb-16 overflow-hidden bg-[#050507]">
+      {/* Full-bleed Studio Photography */}
+      <div className="absolute inset-0 pointer-events-none select-none">
         <img
           src="/images/hero-supercar.jpg"
-          alt="Supercar italiano V12 em estúdio escuro Veloce Motors"
-          className="w-full h-full object-cover object-center scale-[1.02]"
+          alt="Ferrari 812 Competizione em estúdio escuro da Veloce Motors"
+          className="w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#09090B] via-[#09090B]/70 to-[#09090B]/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-[#09090B]/40" />
+        <div className="absolute inset-0 hero-scrim-horizontal" />
+        <div className="absolute inset-0 hero-scrim-vertical" />
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 mx-auto max-w-7xl w-full px-5 sm:px-8">
-        <div className="max-w-2xl animate-fade-up">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 backdrop-blur-md px-4 py-1.5 mb-6">
-            <span className="w-2 h-2 rounded-full bg-[#E11D48] animate-pulse" />
-            <span className="text-xs font-medium tracking-[0.2em] uppercase text-zinc-200">
-              Showroom Privado • Jardins, São Paulo
-            </span>
-          </div>
-
-          <h1 className="font-display text-4xl sm:text-6xl lg:text-[68px] font-bold tracking-tight text-white leading-[1.03]">
-            Engenharia pura.{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-300 to-[#E11D48]">
-              Curadoria absoluta.
-            </span>
-          </h1>
-
-          <p className="mt-6 text-base sm:text-lg text-zinc-300 leading-relaxed max-w-xl">
-            Descubra um acervo exclusivo de superesportivos, GTs, elétricos de altíssima performance e SUVs blindados com inspeção certificada em 180 pontos.
+      {/* Editorial Foreground */}
+      <div className="relative z-10 mx-auto max-w-7xl w-full px-6 sm:px-10">
+        <div className="max-w-3xl">
+          <p className="type-eyebrow text-[#A1A1AA] flex items-center gap-3 mb-6">
+            <span aria-hidden="true" className="w-6 h-[1px] bg-[#C8102E]" />
+            Showroom Privado • Av. Europa, Jardins
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <h1 className="type-display text-[clamp(2.75rem,6.4vw,5.4rem)] font-semibold text-[#F5F5F7]">
+            Engenharia pura.
+            <br />
+            <span className="text-[#8E8E93]">Curadoria absoluta.</span>
+          </h1>
+
+          <p className="mt-7 text-[15px] sm:text-[17px] text-[#A1A1AA] leading-[1.6] max-w-[48ch]">
+            Uma coleção privada de superesportivos, GTs, elétricos de altíssima performance e SUVs blindados — cada exemplar validado em 180 pontos técnicos antes de integrar o acervo.
+          </p>
+
+          <div className="mt-10 flex flex-wrap items-center gap-3.5">
             <button
               onClick={onExplore}
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#E11D48] hover:bg-[#BE123C] text-white px-7 py-3.5 text-sm font-semibold uppercase tracking-wider shadow-[0_0_32px_rgba(225,29,72,0.4)] transition-all cursor-pointer"
+              className="pressable inline-flex items-center gap-2.5 rounded-full bg-[#F5F5F7] hover:bg-white text-[#050507] px-7 py-3.5 text-[13px] font-medium tracking-tight cursor-pointer"
             >
-              Explorar Acervo
-              <ArrowRight className="w-4 h-4" />
+              Explorar acervo
+              <ArrowRight className="w-4 h-4 stroke-[2]" />
             </button>
             <button
               onClick={onBook}
-              className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/5 hover:bg-white/12 backdrop-blur-md text-white px-7 py-3.5 text-sm font-semibold uppercase tracking-wider transition-all cursor-pointer"
+              className="pressable inline-flex items-center gap-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.14] backdrop-blur-md text-[#F5F5F7] px-7 py-3.5 text-[13px] font-medium tracking-tight cursor-pointer"
             >
-              Agendar Test Drive
+              Agendar visita privada
             </button>
           </div>
         </div>
 
-        {/* Telemetry Strip */}
-        <div className="mt-14 pt-8 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="flex items-start gap-3.5">
-            <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-[#E11D48]">
-              <Zap className="w-5 h-5" />
+        {/* Architectural Telemetry Strip */}
+        <div className="mt-16 sm:mt-20 pt-8 border-t border-white/[0.1] grid grid-cols-2 lg:grid-cols-4 gap-y-7 gap-x-8">
+          {TELEMETRY.map((item) => (
+            <div key={item.label} className="space-y-1">
+              <p className="tabular font-mono text-2xl sm:text-[26px] font-medium text-[#F5F5F7] tracking-tight">
+                {item.value}
+                <span className="text-sm text-[#8E8E93] ml-1.5 font-sans font-normal">
+                  {item.unit}
+                </span>
+              </p>
+              <p className="text-xs text-[#8E8E93]">{item.label}</p>
             </div>
-            <div>
-              <p className="font-mono text-xl sm:text-2xl font-semibold text-white">1.034 CV</p>
-              <p className="text-xs text-zinc-400 mt-0.5">Potência máxima no acervo</p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3.5">
-            <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-[#E11D48]">
-              <Timer className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="font-mono text-xl sm:text-2xl font-semibold text-white">2,2 s</p>
-              <p className="text-xs text-zinc-400 mt-0.5">Aceleração 0–100 km/h</p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3.5">
-            <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-[#E11D48]">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="font-mono text-xl sm:text-2xl font-semibold text-white">180 pts</p>
-              <p className="text-xs text-zinc-400 mt-0.5">Laudo técnico & procedência</p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3.5">
-            <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-[#E11D48]">
-              <Sparkles className="w-5 h-5" />
-            </div>
-            <div>
-              <p className="font-mono text-xl sm:text-2xl font-semibold text-white">100%</p>
-              <p className="text-xs text-zinc-400 mt-0.5">Entrega fechada em todo o Brasil</p>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

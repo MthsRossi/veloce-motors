@@ -1,5 +1,5 @@
 import { useState, useEffect, type FormEvent } from 'react';
-import { Calendar, MapPin, Phone, Clock, CheckCircle2, Send } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
 import { VEHICLES, type Vehicle } from '../data/vehicles';
 
 interface BookingSectionProps {
@@ -27,191 +27,196 @@ export function BookingSection({ preselectedVehicle }: BookingSectionProps) {
     setSubmitted(true);
   };
 
+  const selectedModel = VEHICLES.find((v) => v.id === vehicleId);
+
   return (
-    <section id="agendamento" className="py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Info column */}
+    <section
+      id="agendamento"
+      className="py-24 sm:py-36 border-t border-white/[0.08] bg-[#050507]"
+    >
+      <div className="mx-auto max-w-7xl px-6 sm:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+          {/* Left editorial info */}
           <div className="lg:col-span-5 space-y-6">
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#E11D48]">
+            <p className="type-eyebrow text-[#8E8E93] flex items-center gap-3">
+              <span aria-hidden="true" className="w-6 h-[1px] bg-[#C8102E]" />
               Atendimento Privado
-            </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold text-white leading-tight">
-              Agende seu Test Drive ou visita ao Showroom.
+            </p>
+            <h2 className="type-heading text-3xl sm:text-[42px] font-semibold text-[#F5F5F7]">
+              Agende sua visita ao showroom.
             </h2>
-            <p className="text-zinc-400 leading-relaxed">
-              Nosso time de especialistas prepara o veículo escolhido com antecedência para uma apresentação reservada em nossa boutique nos Jardins ou em Alphaville.
+            <p className="text-[15px] text-[#A1A1AA] leading-[1.65] max-w-[44ch]">
+              Preparamos o automóvel escolhido com antecedência para uma apresentação reservada em nossa boutique nos Jardins, em Alphaville ou em domicílio.
             </p>
 
-            <div className="space-y-4 pt-4">
-              <div className="flex items-start gap-3.5">
-                <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-[#E11D48]">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-white">Showroom Flagship — Jardins</p>
-                  <p className="text-xs text-zinc-400 mt-0.5">
-                    Av. Europa, 1480 — Jardim Europa, São Paulo - SP
-                  </p>
-                </div>
+            <dl className="pt-6 space-y-5 border-t border-white/[0.08] text-sm">
+              <div>
+                <dt className="text-[11px] uppercase tracking-[0.18em] text-[#71717A]">
+                  Flagship Jardins
+                </dt>
+                <dd className="text-[#E4E4E7] mt-1">
+                  Av. Europa, 1480 — Jardim Europa, São Paulo - SP
+                </dd>
               </div>
-
-              <div className="flex items-start gap-3.5">
-                <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-[#E11D48]">
-                  <Clock className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-white">Horário de Funcionamento</p>
-                  <p className="text-xs text-zinc-400 mt-0.5">
-                    Seg a Sex: 09h às 19h • Sábados: 09h às 15h
-                  </p>
-                </div>
+              <div>
+                <dt className="text-[11px] uppercase tracking-[0.18em] text-[#71717A]">
+                  Horários
+                </dt>
+                <dd className="tabular text-[#E4E4E7] mt-1">
+                  Seg a Sex, 09h às 19h • Sáb, 09h às 15h
+                </dd>
               </div>
-
-              <div className="flex items-start gap-3.5">
-                <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-[#E11D48]">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-white">Concierge Direto</p>
-                  <p className="text-xs text-zinc-400 mt-0.5 font-mono">
-                    +55 (11) 3080-9900 • concierge@velocemotors.com.br
-                  </p>
-                </div>
+              <div>
+                <dt className="text-[11px] uppercase tracking-[0.18em] text-[#71717A]">
+                  Concierge Direto
+                </dt>
+                <dd className="tabular font-mono text-[13px] text-[#E4E4E7] mt-1">
+                  +55 (11) 3080-9900 • concierge@velocemotors.com.br
+                </dd>
               </div>
-            </div>
+            </dl>
           </div>
 
-          {/* Form column */}
+          {/* Right Form Surface */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-8 shadow-2xl">
+            <div className="rounded-3xl bg-[#0C0C0F] border border-white/[0.08] p-6 sm:p-10">
               {submitted ? (
-                <div className="py-12 text-center space-y-4">
-                  <div className="w-14 h-14 mx-auto rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-                    <CheckCircle2 className="w-7 h-7" />
+                <div className="py-12 text-center space-y-5">
+                  <div className="w-12 h-12 mx-auto rounded-full bg-white/[0.06] border border-white/[0.14] flex items-center justify-center text-[#F5F5F7]">
+                    <Check className="w-5 h-5" />
                   </div>
-                  <h3 className="font-display text-2xl font-bold text-white">
-                    Agendamento Solicitado com Sucesso!
-                  </h3>
-                  <p className="text-sm text-zinc-400 max-w-md mx-auto">
-                    Obrigado, <span className="text-white font-medium">{name || 'cliente'}</span>. Nosso concierge entrará em contato em até 15 minutos para confirmar sua experiência na unidade{' '}
-                    <span className="text-white font-medium">{unit}</span>.
-                  </p>
+                  <div className="space-y-2">
+                    <h3 className="type-heading text-2xl font-semibold text-[#F5F5F7]">
+                      Solicitação recebida
+                    </h3>
+                    <p className="text-sm text-[#A1A1AA] max-w-[44ch] mx-auto leading-relaxed">
+                      Obrigado, <span className="text-[#F5F5F7] font-medium">{name}</span>. Nosso especialista confirmará sua visita para o{' '}
+                      <span className="text-[#F5F5F7] font-medium">
+                        {selectedModel ? `${selectedModel.brand} ${selectedModel.model}` : 'veículo selecionado'}
+                      </span>{' '}
+                      na unidade <span className="text-[#F5F5F7]">{unit}</span>.
+                    </p>
+                  </div>
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-zinc-200 hover:bg-white/10 transition-colors cursor-pointer"
+                    className="pressable inline-flex items-center gap-2 rounded-full border border-white/[0.14] px-6 py-2.5 text-xs font-medium text-[#F5F5F7] hover:bg-white/[0.06] cursor-pointer"
                   >
-                    Fazer novo agendamento
+                    Novo agendamento
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-medium text-zinc-400 mb-1.5">
-                        Nome Completo
+                      <label htmlFor="booking-name" className="block text-xs text-[#8E8E93] mb-2">
+                        Nome completo
                       </label>
                       <input
+                        id="booking-name"
                         type="text"
                         required
-                        placeholder="Ex: Roberto Almeida"
+                        placeholder="Roberto Almeida"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full rounded-xl bg-[#09090B] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#E11D48] transition-colors"
+                        className="w-full rounded-xl bg-[#050507] border border-white/[0.1] px-4 py-3 text-sm text-[#F5F5F7] placeholder:text-[#52525B] focus:outline-none focus:border-white/35 transition-colors duration-150"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-zinc-400 mb-1.5">
-                        WhatsApp / Telefone
+                      <label htmlFor="booking-phone" className="block text-xs text-[#8E8E93] mb-2">
+                        WhatsApp ou telefone
                       </label>
                       <input
+                        id="booking-phone"
                         type="tel"
                         required
                         placeholder="(11) 99999-9999"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        className="w-full rounded-xl bg-[#09090B] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#E11D48] transition-colors"
+                        className="w-full rounded-xl bg-[#050507] border border-white/[0.1] px-4 py-3 text-sm text-[#F5F5F7] placeholder:text-[#52525B] focus:outline-none focus:border-white/35 transition-colors duration-150"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-medium text-zinc-400 mb-1.5">
+                      <label htmlFor="booking-email" className="block text-xs text-[#8E8E93] mb-2">
                         E-mail
                       </label>
                       <input
+                        id="booking-email"
                         type="email"
                         required
-                        placeholder="seu@email.com.br"
+                        placeholder="nome@dominio.com.br"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full rounded-xl bg-[#09090B] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#E11D48] transition-colors"
+                        className="w-full rounded-xl bg-[#050507] border border-white/[0.1] px-4 py-3 text-sm text-[#F5F5F7] placeholder:text-[#52525B] focus:outline-none focus:border-white/35 transition-colors duration-150"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-zinc-400 mb-1.5">
-                        Data Preferencial
+                      <label htmlFor="booking-date" className="block text-xs text-[#8E8E93] mb-2">
+                        Data preferencial
                       </label>
-                      <div className="relative">
-                        <input
-                          type="date"
-                          required
-                          value={date}
-                          onChange={(e) => setDate(e.target.value)}
-                          className="w-full rounded-xl bg-[#09090B] border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#E11D48] transition-colors"
-                        />
-                        <Calendar className="w-4 h-4 text-zinc-500 pointer-events-none absolute right-3.5 top-3.5 hidden" />
-                      </div>
+                      <input
+                        id="booking-date"
+                        type="date"
+                        required
+                        value={date}
+                        onChange={(e) => setDate(e.target.value)}
+                        className="w-full rounded-xl bg-[#050507] border border-white/[0.1] px-4 py-3 text-sm text-[#F5F5F7] focus:outline-none focus:border-white/35 transition-colors duration-150"
+                      />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-medium text-zinc-400 mb-1.5">
-                        Veículo de Interesse
+                      <label htmlFor="booking-vehicle" className="block text-xs text-[#8E8E93] mb-2">
+                        Veículo de interesse
                       </label>
                       <select
+                        id="booking-vehicle"
                         value={vehicleId}
                         onChange={(e) => setVehicleId(e.target.value)}
-                        className="w-full rounded-xl bg-[#09090B] border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#E11D48] transition-colors"
+                        className="w-full rounded-xl bg-[#050507] border border-white/[0.1] px-4 py-3 text-sm text-[#F5F5F7] focus:outline-none focus:border-white/35 transition-colors duration-150"
                       >
                         {VEHICLES.map((v) => (
-                          <option key={v.id} value={v.id} className="bg-[#09090B]">
+                          <option key={v.id} value={v.id} className="bg-[#0C0C0F]">
                             {v.brand} {v.model} ({v.year})
                           </option>
                         ))}
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-zinc-400 mb-1.5">
-                        Unidade de Atendimento
+                      <label htmlFor="booking-unit" className="block text-xs text-[#8E8E93] mb-2">
+                        Local da apresentação
                       </label>
                       <select
+                        id="booking-unit"
                         value={unit}
                         onChange={(e) => setUnit(e.target.value)}
-                        className="w-full rounded-xl bg-[#09090B] border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#E11D48] transition-colors"
+                        className="w-full rounded-xl bg-[#050507] border border-white/[0.1] px-4 py-3 text-sm text-[#F5F5F7] focus:outline-none focus:border-white/35 transition-colors duration-150"
                       >
-                        <option value="Jardins — Av. Europa, 1480" className="bg-[#09090B]">
+                        <option value="Jardins — Av. Europa, 1480" className="bg-[#0C0C0F]">
                           Jardins — Av. Europa, 1480
                         </option>
-                        <option value="Alphaville — Al. Rio Negro, 950" className="bg-[#09090B]">
+                        <option value="Alphaville — Al. Rio Negro, 950" className="bg-[#0C0C0F]">
                           Alphaville — Al. Rio Negro, 950
                         </option>
-                        <option value="Atendimento em Domicílio (SP)" className="bg-[#09090B]">
+                        <option value="Atendimento em Domicílio (SP)" className="bg-[#0C0C0F]">
                           Atendimento em Domicílio (SP)
                         </option>
                       </select>
                     </div>
                   </div>
 
-                  <button
-                    type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-[#E11D48] hover:bg-[#BE123C] text-white px-7 py-4 text-sm font-semibold uppercase tracking-wider shadow-[0_0_28px_rgba(225,29,72,0.35)] transition-all cursor-pointer"
-                  >
-                    Confirmar Solicitação VIP
-                    <Send className="w-4 h-4" />
-                  </button>
+                  <div className="pt-2">
+                    <button
+                      type="submit"
+                      className="pressable w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#F5F5F7] hover:bg-white text-[#050507] px-7 py-3.5 text-[13px] font-medium cursor-pointer"
+                    >
+                      Confirmar solicitação de visita
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
                 </form>
               )}
             </div>

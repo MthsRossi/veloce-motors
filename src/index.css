@@ -1,53 +1,210 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Outfit", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --surface-canvas: #050507;
+  --surface-elevated: #0c0c0f;
+  --surface-card: #111115;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --accent-crimson: #c8102e;
 }
 
 @layer base {
   html {
-    background-color: #09090b;
+    background-color: var(--surface-canvas);
     color: #f5f5f7;
     font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, h4, .font-display {
+  /* Optical display tracking & tight leading (Apple Typography discipline) */
+  .type-display {
     font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.035em;
+    line-height: 1.03;
+  }
+
+  .type-heading {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+  }
+
+  .type-eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-/* Custom subtle scrollbars */
+/* Tactile press feedback (Emil Kowalski / Apple response discipline) */
+.pressable {
+  transition: transform 140ms var(--ease-out), background-color 180ms ease, color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+/* Translucent floating chrome (Apple Materials & Depth) */
+.glass-chrome {
+  background: rgba(10, 10, 13, 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Eased multi-stop hero scrims — eliminates visible gradient banding */
+.hero-scrim-horizontal {
+  background: linear-gradient(
+    90deg,
+    rgba(5, 5, 7, 0.94) 0%,
+    rgba(5, 5, 7, 0.84) 24%,
+    rgba(5, 5, 7, 0.56) 48%,
+    rgba(5, 5, 7, 0.22) 72%,
+    rgba(5, 5, 7, 0.08) 100%
+  );
+}
+
+.hero-scrim-vertical {
+  background: linear-gradient(
+    180deg,
+    rgba(5, 5, 7, 0.55) 0%,
+    rgba(5, 5, 7, 0.12) 22%,
+    rgba(5, 5, 7, 0) 48%,
+    rgba(5, 5, 7, 0.45) 78%,
+    rgba(5, 5, 7, 0.92) 94%,
+    #050507 100%
+  );
+}
+
+/* Hover-gated card image zoom (no false-positive hover on touch devices) */
+.vehicle-card {
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.vehicle-card-image {
+  transition: transform 520ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vehicle-card:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  .vehicle-card:hover .vehicle-card-image {
+    transform: scale(1.03);
+  }
+}
+
+/* Modal enter with @starting-style — starts at scale(0.97), never scale(0) */
+.modal-backdrop {
+  opacity: 1;
+  transition: opacity 220ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.modal-panel {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transform-origin: center;
+  transition: opacity 240ms var(--ease-out), transform 280ms var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+}
+
+/* Precision range slider for Private Financing Simulator */
+input[type="range"].precision-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"].precision-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #f5f5f7;
+  border: 2px solid #050507;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out);
+}
+
+input[type="range"].precision-slider::-webkit-slider-thumb:active {
+  transform: scale(1.12);
+}
+
+input[type="range"].precision-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #f5f5f7;
+  border: 2px solid #050507;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+}
+
+/* Subtle custom scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: #050507;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: rgba(255, 255, 255, 0.24);
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+/* Accessibility: Reduced Motion & Reduced Transparency (Apple Design §14) */
+@media (prefers-reduced-motion: reduce) {
+  .pressable,
+  .vehicle-card-image,
+  .modal-panel {
+    transition: opacity 180ms ease, color 180ms ease, border-color 180ms ease, background-color 180ms ease !important;
+    transform: none !important;
   }
 }
 
-.animate-fade-up {
-  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+@media (prefers-reduced-transparency: reduce) {
+  .glass-chrome {
+    background: #0c0c0f;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
