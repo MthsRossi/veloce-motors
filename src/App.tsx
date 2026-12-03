@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Search } from 'lucide-react';
+import { motion } from 'motion/react';
 import { VEHICLES, type Vehicle, type VehicleCategory } from './data/vehicles';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -8,6 +9,7 @@ import { VehicleModal } from './components/VehicleModal';
 import { ServicesSection } from './components/ServicesSection';
 import { BookingSection } from './components/BookingSection';
 import { Footer } from './components/Footer';
+import { CursorSpotlight } from './components/CursorSpotlight';
 
 const CATEGORIES: VehicleCategory[] = [
   'Todos',
@@ -62,6 +64,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#050507] text-[#F5F5F7]">
+      <CursorSpotlight />
       <Navbar onOpenBooking={() => scrollToSection('agendamento')} />
 
       <main>
@@ -111,9 +114,13 @@ export function App() {
               </div>
             </div>
 
-            {/* Filter Bar + Tabular Count */}
+            {/* Spring-Animated Filter Bar + Tabular Count */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-7">
-              <div className="flex flex-wrap gap-2" role="tablist" aria-label="Categorias de veículos">
+              <div
+                className="flex flex-wrap gap-1.5 p-1 rounded-full bg-[#0C0C0F] border border-white/[0.08] w-fit"
+                role="tablist"
+                aria-label="Categorias de veículos"
+              >
                 {CATEGORIES.map((cat) => {
                   const active = category === cat;
                   return (
@@ -122,13 +129,18 @@ export function App() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setCategory(cat)}
-                      className={`pressable px-4 py-2 rounded-full text-[12px] font-medium cursor-pointer ${
-                        active
-                          ? 'bg-[#F5F5F7] text-[#050507]'
-                          : 'bg-transparent text-[#8E8E93] border border-white/[0.08] hover:text-[#F5F5F7] hover:border-white/[0.2]'
+                      className={`relative px-4 py-2 rounded-full text-[12px] font-medium cursor-pointer transition-colors duration-150 ${
+                        active ? 'text-[#050507]' : 'text-[#8E8E93] hover:text-[#F5F5F7]'
                       }`}
                     >
-                      {cat}
+                      {active && (
+                        <motion.span
+                          layoutId="active-category-pill"
+                          transition={{ type: 'spring', bounce: 0.15, duration: 0.42 }}
+                          className="absolute inset-0 rounded-full bg-[#F5F5F7]"
+                        />
+                      )}
+                      <span className="relative z-10">{cat}</span>
                     </button>
                   );
                 })}

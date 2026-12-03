@@ -1,3 +1,5 @@
+import { motion } from 'motion/react';
+
 const SERVICES = [
   {
     index: '01',
@@ -76,14 +78,21 @@ export function ServicesSection() {
 
             <div className="lg:col-span-7">
               <div className="rounded-2xl overflow-hidden border border-white/[0.08] bg-[#0C0C0F] p-2.5">
-                <div className="relative aspect-[16/10] rounded-xl overflow-hidden">
+                {/* Architectural clip-path reveal on first view (Emil Kowalski clip-path technique) */}
+                <motion.div
+                  initial={{ clipPath: 'inset(0 0 100% 0)', scale: 1.04 }}
+                  whileInView={{ clipPath: 'inset(0 0 0% 0)', scale: 1 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.9, ease: [0.77, 0, 0.175, 1] }}
+                  className="relative aspect-[16/10] rounded-xl overflow-hidden bg-[#050507]"
+                >
                   <img
                     src="/images/car-gt-coupe.jpg"
                     alt="Porsche 911 GT3 RS no showroom arquitetônico Veloce Motors"
                     loading="lazy"
                     className="w-full h-full object-cover object-center"
                   />
-                </div>
+                </motion.div>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 pt-4 pb-2 text-xs">
                   <span className="text-[#D4D4D8] font-medium">
                     Showroom Flagship • Av. Europa, 1480
@@ -120,7 +129,7 @@ export function ServicesSection() {
             {SERVICES.map((service, idx) => (
               <div
                 key={service.index}
-                className={`py-8 sm:py-10 lg:pr-8 border-b border-white/[0.08] ${
+                className={`group py-8 sm:py-10 lg:pr-8 border-b border-white/[0.08] transition-colors duration-200 hover:bg-white/[0.02] ${
                   idx > 0 ? 'lg:pl-8 lg:border-l lg:border-l-white/[0.08]' : ''
                 }`}
               >
